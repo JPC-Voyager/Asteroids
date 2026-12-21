@@ -1,5 +1,5 @@
 import pygame
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED
+from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED, PLAYER_SHOOT_COOLDOWN_SECONDS
 from circleshape import CircleShape
 from shot import Shot
 
@@ -8,6 +8,7 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0.0
         self.shoot_timer = 0.0  # Timer to control shooting rate
+
     
     # Add the new rotate method
     def rotate(self, dt):
@@ -25,6 +26,8 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if self.shoot_timer > 0: 
+            self.shoot_timer -= dt
         if keys[pygame.K_SPACE]:
             self.shoot()
 
@@ -49,5 +52,8 @@ class Player(CircleShape):
         self.position += rotated_with_speed_vector
 
     def shoot (self):
+        if self.shoot_timer > 0:
+            return  # Still in cooldown, cannot shoot yet
+        timer = PLAYER_SHOOT_COOLDOWN_SECONDS  # Reset the cooldown timer
         shot = Shot(self.position.x, self.position.y)
         shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
