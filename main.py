@@ -30,7 +30,7 @@ def main():
     AsteroidField.containers = (updatable,) #Create asteroid field group
     asteroid_field = AsteroidField() #Create asteroid field instance
 
-    while True:
+    while True: #game loop
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -42,6 +42,12 @@ def main():
                 print("Game over!")
                 sys.exit()
                 return
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
             
         screen.fill("black")
         for sprite in drawable:
