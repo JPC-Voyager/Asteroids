@@ -54,6 +54,6 @@ class Player(CircleShape):
     def shoot (self):
         if self.shoot_timer > 0:
             return  # Still in cooldown, cannot shoot yet
-        timer = PLAYER_SHOOT_COOLDOWN_SECONDS  # Reset the cooldown timer
+        self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS  # Reset the cooldown timer
         shot = Shot(self.position.x, self.position.y)
         shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
